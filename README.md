@@ -32,3 +32,6 @@ Please review [our security policy](https://github.com/laravel/rust/security/pol
 ## License
 
 Laravel for Rust is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+
+cargo add utoipa --features axum_extras
+cargo add utoipa-swagger-ui --features axum
