@@ -34,12 +34,13 @@ async fn swagger_ui_asset(path: &str) -> Result<Response, StatusCode> {
     );
 
     let file = utoipa_swagger_ui::serve(path, config)
-        .map_err(|_| StatusCode::INTERNAL_SERVER_ERROR)?
+        .map_err(|_| StatusCode::NOT_FOUND)?
         .ok_or(StatusCode::NOT_FOUND)?;
 
     Response::builder()
         .status(StatusCode::OK)
         .header(CONTENT_TYPE, file.content_type)
+        .header("X-Content-Type-Options", "nosniff")
         .body(Body::from(file.bytes.to_vec()))
         .map_err(|_| StatusCode::INTERNAL_SERVER_ERROR)
 }

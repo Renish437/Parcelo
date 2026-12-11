@@ -12,6 +12,7 @@ use crate::models::User;
 
 // ==================== SWAGGER DTOs ====================
 
+#[allow(dead_code)]
 #[derive(ToSchema)]
 pub struct RegisterSchema {
     #[schema(example = "John")]
@@ -24,6 +25,7 @@ pub struct RegisterSchema {
     password: String,
 }
 
+#[allow(dead_code)]
 #[derive(ToSchema)]
 pub struct LoginSchema {
     #[schema(example = "john@example.com")]
@@ -90,6 +92,7 @@ pub struct AuthResponse {
     pub token: String,
     pub user: AuthUser,
 }
+
 
 // ==================== REGISTER API ====================
 
